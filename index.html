@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Calendar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="app">
+        <section class="calendar-card">
+            <header class="calendar-top">
+                <h1>My Planner</h1>
+                <p>Stay organized with your monthly schedule</p>
+            </header>
+
+            <div class="toolbar">
+                <div class="nav-buttons">
+                    <button id="prev" type="button" aria-label="Previous month">&#10094;</button>
+                    <button id="todayBtn" type="button">Today</button>
+                    <button id="next" type="button" aria-label="Next month">&#10095;</button>
+                </div>
+
+                <div class="selectors">
+                    <label for="monthSelect" class="sr-only">Month</label>
+                    <select id="monthSelect"></select>
+                    <label for="yearSelect" class="sr-only">Year</label>
+                    <select id="yearSelect"></select>
+                    <button id="themeToggle" type="button" aria-label="Toggle color theme">Dark</button>
+                </div>
+            </div>
+
+            <h2 id="monthYear"></h2>
+
+            <div class="days-header">
+                <div>Sun</div>
+                <div>Mon</div>
+                <div>Tue</div>
+                <div>Wed</div>
+                <div>Thu</div>
+                <div>Fri</div>
+                <div>Sat</div>
+            </div>
+
+            <div id="days" class="days"></div>
+        </section>
+
+        <aside class="agenda-card">
+            <p class="section-label">Selected Date</p>
+            <h3 id="selectedDateTitle">Selected Date</h3>
+            <ul id="eventList" class="event-list"></ul>
+
+            <form id="eventForm" class="event-form add-event-card">
+                <label for="eventInput">Add Event</label>
+                <div class="event-input-row">
+                    <input
+                        id="eventInput"
+                        type="text"
+                        maxlength="80"
+                        placeholder="Write your event title"
+                        required
+                    >
+                    <button type="submit">Add</button>
+                </div>
+            </form>
+        </aside>
+    </main>
+
+    <template id="eventItemTemplate">
+        <li class="event-item">
+            <span class="event-text"></span>
+            <button class="delete-event" type="button" aria-label="Delete event">Delete</button>
+        </li>
+    </template>
+
+    <script src="script.js"></script>
+</body>
+</html>
